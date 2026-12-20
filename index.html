@@ -2,7 +2,10 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>燒肉同話 CHAGETHER｜我的第一天燒肉打工</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
@@ -37,10 +40,12 @@
       position: relative;
       width: 100%;
       height: 100vh;
-      overflow-x: auto;
-      overflow-y: hidden;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
       background: #140f0c;
     }
+    button { touch-action: manipulation; }
 
     .bg-photo {
       position: fixed;
@@ -63,19 +68,27 @@
     .stage-inner {
       position: relative;
       z-index: 2;
-      min-width: 780px;
       width: 100%;
       height: 100%;
       display: flex;
       flex-direction: column;
-      padding: 8px 10px;
-      gap: 7px;
+      padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+      gap: 5px;
+      overflow: hidden;
+    }
+    @media (max-width: 767px) {
+      .meat-card { padding: 3px 4px !important; }
+      .meat-card .text-\[11px\] { font-size: 9.5px !important; }
+      .slot-btn svg { width: 38px !important; height: 24px !important; }
+      .grill-rim { border-width: 2.5px !important; padding: 4px !important; }
     }
 
     /* Opening Title Screen */
     .intro-screen {
       position: fixed;
       inset: 0;
+      height: 100vh;
+      height: 100dvh;
       z-index: 45;
       display: flex;
       flex-direction: column;
@@ -533,7 +546,7 @@
 
     <div id="app" class="stage-inner">
       <!-- Compact Top HUD -->
-      <header class="glass-surface rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
+      <header class="glass-surface rounded-xl px-2 md:px-3 py-1 md:py-1.5 flex items-center justify-between gap-1 md:gap-2 shrink-0 overflow-hidden">
         <div class="flex items-center gap-2 shrink-0">
           <div class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-[#721f19] to-[#9a2e25] border border-[#f7ca4f] flex items-center gap-2 shadow">
             <svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#fff8ee] shrink-0" aria-hidden="true">
@@ -583,6 +596,7 @@
             <div id="hudTimer" class="text-sm font-extrabold text-[#fff7eb] tabular-nums leading-tight">75s</div>
           </div>
 
+          <button id="btnFullscreen" type="button" title="全螢幕" class="px-1.5 md:px-2 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[10px] md:text-[11px] font-bold hover:border-[#f5c542]">⛶</button>
           <button id="btnMute" type="button" title="音效" class="px-2 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-xs font-bold hover:border-[#f5c542]">🔊</button>
           <button id="btnPause" type="button" title="暫停 (P)" class="px-2 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[11px] font-bold hover:border-[#f5c542]">暫停</button>
           <button id="btnHome" type="button" title="回首頁" class="px-2 py-1 rounded-lg bg-[#3c241d]/85 border border-[#9a2e25]/60 text-[11px] font-bold text-[#fca5a5] hover:border-red-400">首頁</button>
@@ -590,9 +604,9 @@
       </header>
 
       <!-- Main Horizontal 3-Column Stage -->
-      <main class="grid grid-cols-12 gap-2.5 flex-1 min-h-0">
+      <main class="grid grid-cols-2 md:grid-cols-12 grid-rows-[1fr_auto] md:grid-rows-1 gap-1.5 md:gap-2.5 flex-1 min-h-0">
         <!-- Left: 10 Ingredients Always Visible -->
-        <aside class="prep-panel col-span-4 rounded-2xl p-2 flex flex-col gap-1.5 min-h-0">
+        <aside class="prep-panel order-2 col-span-2 md:order-1 md:col-span-4 rounded-xl md:rounded-2xl p-1.5 md:p-2 flex flex-col gap-1 md:gap-1.5 min-h-0">
           <div class="flex items-center justify-between gap-1 border-b border-[#e2ba6c]/25 pb-1 shrink-0">
             <div class="leading-tight">
               <div class="text-xs font-extrabold text-[#f7ca4f]">食材備料台</div>
@@ -600,11 +614,11 @@
             </div>
             <span id="selectedMeatLabel" class="text-[9px] font-extrabold text-[#14110f] bg-[#f7ca4f] px-2 py-0.5 rounded-full shrink-0">豚五花</span>
           </div>
-          <div id="meatTray" class="grid grid-cols-2 grid-rows-5 gap-1.5 flex-1 min-h-0"></div>
+          <div id="meatTray" class="grid grid-cols-5 md:grid-cols-2 md:grid-rows-5 gap-1 md:gap-1.5 flex-1 min-h-0"></div>
         </aside>
 
         <!-- Center: Table A -->
-        <section id="tableCard0" class="table-panel col-span-4 rounded-2xl p-2 flex flex-col gap-1.5 min-h-0 relative">
+        <section id="tableCard0" class="table-panel order-1 col-span-1 md:order-2 md:col-span-4 rounded-xl md:rounded-2xl p-1.5 md:p-2 flex flex-col gap-1 md:gap-1.5 min-h-0 relative">
           <div class="flex items-center justify-between gap-1.5 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
               <div class="min-w-0 leading-tight flex-1">
@@ -650,7 +664,7 @@
         </section>
 
         <!-- Right: Table B -->
-        <section id="tableCard1" class="table-panel col-span-4 rounded-2xl p-2 flex flex-col gap-1.5 min-h-0 relative">
+        <section id="tableCard1" class="table-panel order-1 col-span-1 md:order-3 md:col-span-4 rounded-xl md:rounded-2xl p-1.5 md:p-2 flex flex-col gap-1 md:gap-1.5 min-h-0 relative">
           <div class="flex items-center justify-between gap-1.5 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
               <div class="min-w-0 leading-tight flex-1">
@@ -697,7 +711,7 @@
       </main>
 
       <!-- Bottom Live Floor Events Bar -->
-      <footer class="glass-surface rounded-xl px-2.5 py-1.5 h-[56px] shrink-0 grid grid-cols-12 gap-2 items-center">
+      <footer class="glass-surface rounded-xl px-1.5 md:px-2.5 py-1 md:py-1.5 h-[48px] md:h-[56px] shrink-0 grid grid-cols-12 gap-1 md:gap-2 items-center">
         <button id="trashBtn" type="button" class="col-span-4 h-full rounded-xl border border-[#e2ba6c]/30 bg-black/35 px-2.5 flex items-center justify-between gap-2 transition-all">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-xl leading-none">🗑️</span>
@@ -1906,6 +1920,18 @@
       DOM.btnCloseRules.addEventListener('click', () => DOM.rulesModal.classList.add('hidden'));
       DOM.btnPause.addEventListener('click', togglePause);
       DOM.btnResume.addEventListener('click', togglePause);
+      const btnFs = document.getElementById('btnFullscreen');
+      if (btnFs) {
+        btnFs.addEventListener('click', () => {
+          try {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen();
+            } else if (document.exitFullscreen) {
+              document.exitFullscreen();
+            }
+          } catch (_) {}
+        });
+      }
       DOM.btnMute.addEventListener('click', () => {
         sfx.unlock();
         DOM.btnMute.textContent = sfx.toggleMute() ? '🔇' : '🔊';

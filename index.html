@@ -76,12 +76,67 @@
       gap: 5px;
       overflow: hidden;
     }
-    @media (max-width: 767px) {
-      .meat-card { padding: 3px 4px !important; }
-      .meat-card .text-\[11px\] { font-size: 9.5px !important; }
+    /* ===== Phone Portrait (< 768px, tall) ===== */
+    @media (max-width: 767px) and (orientation: portrait) {
+      .stage-inner { gap: 4px !important; padding: max(4px, env(safe-area-inset-top)) 6px max(4px, env(safe-area-inset-bottom)) 6px !important; }
+      .hud-wrap { flex-wrap: wrap !important; row-gap: 4px !important; padding: 5px 6px !important; }
+      .hud-left { width: 100%; justify-content: space-between !important; }
+      .hud-stats { width: 100%; display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 3px !important; }
+      .hud-stats > div { min-width: 0 !important; width: auto !important; padding: 2px 3px !important; }
+      .hud-actions-desktop { display: none !important; }
+      .hud-actions-mobile { display: flex !important; }
+      .table-quote { display: none !important; }
       .slot-btn svg { width: 38px !important; height: 24px !important; }
       .grill-rim { border-width: 2.5px !important; padding: 4px !important; }
+      .meat-card { padding: 4px 5px !important; min-height: 36px !important; }
+      .meat-name { font-size: 11px !important; }
+      .meat-meta-right { display: none !important; }
+      .event-sub { display: none !important; }
+      .aisle-hint-full { display: none !important; }
+      .aisle-hint-short { display: inline !important; }
     }
+
+    /* ===== Short Landscape (iPhone Landscape ~290-450px tall) ===== */
+    @media (max-height: 520px) {
+      .stage-inner { gap: 3px !important; padding: 3px 6px !important; }
+      .hud-wrap { padding: 3px 6px !important; gap: 4px !important; flex-wrap: nowrap !important; }
+      .hud-brand-sub { display: none !important; }
+      .hud-logo-box { padding: 2px 6px !important; }
+      .hud-logo-box svg { width: 14px !important; height: 14px !important; }
+      .hud-logo-title { font-size: 11px !important; }
+      .hud-logo-en { display: none !important; }
+      .hud-stats > div { padding: 1px 4px !important; min-width: 40px !important; width: auto !important; }
+      .hud-stats .text-sm { font-size: 11px !important; }
+      .table-panel { padding: 4px 5px !important; gap: 3px !important; }
+      .table-quote { display: none !important; }
+      .order-strip { min-height: 20px !important; padding: 2px 4px !important; flex-wrap: nowrap !important; overflow-x: auto !important; }
+      .order-strip > span { white-space: nowrap !important; font-size: 9px !important; padding: 1px 4px !important; }
+      .grill-rim { border-width: 2px !important; padding: 3px !important; }
+      .grill-footer { display: none !important; }
+      .slot-btn { min-height: 44px !important; padding: 2px !important; }
+      .slot-btn svg { width: 30px !important; height: 18px !important; }
+      .prep-panel { padding: 4px 5px !important; gap: 3px !important; }
+      .prep-header-sub { display: none !important; }
+      #meatTray {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: none !important;
+        grid-auto-rows: minmax(26px, 1fr) !important;
+        overflow-y: auto !important;
+        gap: 3px !important;
+      }
+      .meat-card { padding: 2px 4px !important; min-height: 26px !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+      .meat-card-row2 { margin-top: 0 !important; }
+      .meat-name { font-size: 9.5px !important; }
+      .meat-meta-right { display: none !important; }
+      .footer-bar { height: 34px !important; padding: 2px 6px !important; }
+      .event-sub { display: none !important; }
+      .aisle-hint-full { display: none !important; }
+      .aisle-hint-short { display: inline !important; }
+    }
+
+    .hud-actions-mobile { display: none; }
+    .aisle-hint-short { display: none; }
 
     /* Opening Title Screen */
     .intro-screen {
@@ -546,28 +601,35 @@
 
     <div id="app" class="stage-inner">
       <!-- Compact Top HUD -->
-      <header class="glass-surface rounded-xl px-2 md:px-3 py-1 md:py-1.5 flex items-center justify-between gap-1 md:gap-2 shrink-0 overflow-hidden">
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-[#721f19] to-[#9a2e25] border border-[#f7ca4f] flex items-center gap-2 shadow">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#fff8ee] shrink-0" aria-hidden="true">
+      <header class="hud-wrap glass-surface rounded-xl px-2 md:px-3 py-1 md:py-1.5 flex items-center justify-between gap-2 shrink-0 overflow-hidden">
+        <div class="hud-left flex items-center gap-2 shrink-0">
+          <div class="hud-logo-box px-2 py-1 rounded-xl bg-gradient-to-r from-[#721f19] to-[#9a2e25] border border-[#f7ca4f] flex items-center gap-1.5 shadow shrink-0">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 md:w-5 md:h-5 fill-[#fff8ee] shrink-0" aria-hidden="true">
               <path d="M12.5 2C11 5.5 7 7.2 7 12.2c0 3.2 2.4 5.8 5.5 5.8s5.5-2.6 5.5-5.8c0-2.1-1-3.9-2.2-5.2-.1 1.6-.8 2.8-1.9 3.4.3-2.6-.2-5.6-1.4-8.4zM5 19.5h14v2H5v-2z"/>
             </svg>
             <div class="leading-none">
-              <div class="font-extrabold text-sm tracking-wider text-[#fff8ee]">燒肉同話</div>
-              <div class="text-[8px] font-bold tracking-[0.2em] text-[#f7ca4f]">CHAGETHER</div>
+              <div class="hud-logo-title font-extrabold text-xs md:text-sm tracking-wider text-[#fff8ee] whitespace-nowrap">燒肉同話</div>
+              <div class="hud-logo-en text-[7px] md:text-[8px] font-bold tracking-[0.2em] text-[#f7ca4f]">CHAGETHER</div>
             </div>
           </div>
-          <div class="text-[9px] text-[#e7c98f] max-w-[115px] leading-tight hidden sm:block" id="liveRewardText">當週衝分換好禮｜400分起領獎</div>
+          <div class="hud-brand-sub text-[9px] text-[#e7c98f] max-w-[110px] leading-tight hidden lg:block" id="liveRewardText">當週衝分換好禮｜400分起領獎</div>
+          <!-- Mobile portrait top-right buttons -->
+          <div class="hud-actions-mobile items-center gap-1 shrink-0">
+            <button id="btnFullscreenM" type="button" title="全螢幕" class="px-1.5 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[11px] font-bold">⛶</button>
+            <button id="btnMuteM" type="button" title="音效" class="px-1.5 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[11px] font-bold">🔊</button>
+            <button id="btnPauseM" type="button" title="暫停" class="px-2 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[10px] font-bold whitespace-nowrap">暫停</button>
+            <button id="btnHomeM" type="button" title="首頁" class="px-2 py-1 rounded-lg bg-[#3c241d]/90 border border-[#9a2e25]/60 text-[10px] font-bold text-[#fca5a5] whitespace-nowrap">首頁</button>
+          </div>
         </div>
 
-        <div class="flex items-center gap-1.5">
-          <div class="px-2.5 py-0.5 rounded-lg bg-black/40 border border-[#f5c542]/45 text-center min-w-[60px]">
-            <div class="text-[8px] text-[#e7c98f] leading-none">積分</div>
+        <div class="hud-stats flex items-center gap-1.5 shrink-0">
+          <div class="px-2 py-0.5 rounded-lg bg-black/40 border border-[#f5c542]/45 text-center min-w-[48px]">
+            <div class="text-[8px] text-[#e7c98f] leading-none whitespace-nowrap">積分</div>
             <div id="hudScore" class="text-sm font-extrabold text-[#f7ca4f] tabular-nums leading-tight">0</div>
           </div>
 
-          <div class="px-2 py-0.5 rounded-lg bg-black/40 border border-[#d9a441]/30 w-[96px]">
-            <div class="flex items-center justify-between text-[8px] leading-none mb-0.5">
+          <div class="px-1.5 py-0.5 rounded-lg bg-black/40 border border-[#d9a441]/30 w-[82px]">
+            <div class="flex items-center justify-between text-[8px] leading-none mb-0.5 whitespace-nowrap">
               <span id="hudLevelLabel" class="font-bold text-[#f28c2e]">Lv.1</span>
               <span id="hudNextLevel" class="text-[#c2b4a6] tabular-nums">0/450</span>
             </div>
@@ -576,8 +638,8 @@
             </div>
           </div>
 
-          <div class="px-2 py-0.5 rounded-lg bg-black/40 border border-[#d9a441]/30 w-[76px]">
-            <div class="flex items-center justify-between text-[8px] leading-none mb-0.5">
+          <div class="px-1.5 py-0.5 rounded-lg bg-black/40 border border-[#d9a441]/30 w-[68px]">
+            <div class="flex items-center justify-between text-[8px] leading-none mb-0.5 whitespace-nowrap">
               <span class="text-[#c2b4a6]">滿意</span>
               <span id="hudSatText" class="font-bold text-emerald-400 tabular-nums">80%</span>
             </div>
@@ -586,20 +648,22 @@
             </div>
           </div>
 
-          <div class="px-2 py-0.5 rounded-lg bg-black/40 border border-[#b91c1c]/50 text-center min-w-[42px]">
-            <div class="text-[8px] text-[#fca5a5] leading-none">烤焦</div>
+          <div class="px-1.5 py-0.5 rounded-lg bg-black/40 border border-[#b91c1c]/50 text-center min-w-[38px]">
+            <div class="text-[8px] text-[#fca5a5] leading-none whitespace-nowrap">烤焦</div>
             <div id="hudBurnt" class="text-sm font-extrabold text-red-400 tabular-nums leading-tight">0</div>
           </div>
 
-          <div class="px-2.5 py-0.5 rounded-lg bg-black/40 border border-[#f5c542]/45 text-center min-w-[48px]">
-            <div class="text-[8px] text-[#c2b4a6] leading-none">倒數</div>
+          <div class="px-1.5 py-0.5 rounded-lg bg-black/40 border border-[#f5c542]/45 text-center min-w-[44px]">
+            <div class="text-[8px] text-[#c2b4a6] leading-none whitespace-nowrap">倒數</div>
             <div id="hudTimer" class="text-sm font-extrabold text-[#fff7eb] tabular-nums leading-tight">75s</div>
           </div>
 
-          <button id="btnFullscreen" type="button" title="全螢幕" class="px-1.5 md:px-2 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[10px] md:text-[11px] font-bold hover:border-[#f5c542]">⛶</button>
-          <button id="btnMute" type="button" title="音效" class="px-2 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-xs font-bold hover:border-[#f5c542]">🔊</button>
-          <button id="btnPause" type="button" title="暫停 (P)" class="px-2 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[11px] font-bold hover:border-[#f5c542]">暫停</button>
-          <button id="btnHome" type="button" title="回首頁" class="px-2 py-1 rounded-lg bg-[#3c241d]/85 border border-[#9a2e25]/60 text-[11px] font-bold text-[#fca5a5] hover:border-red-400">首頁</button>
+          <div class="hud-actions-desktop flex items-center gap-1 shrink-0">
+            <button id="btnFullscreen" type="button" title="全螢幕" class="px-1.5 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[10px] font-bold hover:border-[#f5c542] whitespace-nowrap">⛶</button>
+            <button id="btnMute" type="button" title="音效" class="px-1.5 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[11px] font-bold hover:border-[#f5c542]">🔊</button>
+            <button id="btnPause" type="button" title="暫停 (P)" class="px-2 py-1 rounded-lg bg-black/35 border border-[#d9a441]/35 text-[10px] font-bold hover:border-[#f5c542] whitespace-nowrap">暫停</button>
+            <button id="btnHome" type="button" title="回首頁" class="px-2 py-1 rounded-lg bg-[#3c241d]/85 border border-[#9a2e25]/60 text-[10px] font-bold text-[#fca5a5] hover:border-red-400 whitespace-nowrap">首頁</button>
+          </div>
         </div>
       </header>
 
@@ -610,11 +674,11 @@
           <div class="flex items-center justify-between gap-1 border-b border-[#e2ba6c]/25 pb-1 shrink-0">
             <div class="leading-tight">
               <div class="text-xs font-extrabold text-[#f7ca4f]">食材備料台</div>
-              <div class="text-[9px] text-[#e0d2c0]">亮 <span class="px-1 rounded bg-orange-600 text-white font-bold">A</span>/<span class="px-1 rounded bg-sky-600 text-white font-bold">B</span> ＝客人正在點</div>
+              <div class="prep-header-sub text-[9px] text-[#e0d2c0]">亮 <span class="px-1 rounded bg-orange-600 text-white font-bold">A</span>/<span class="px-1 rounded bg-sky-600 text-white font-bold">B</span> ＝客人正在點</div>
             </div>
             <span id="selectedMeatLabel" class="text-[9px] font-extrabold text-[#14110f] bg-[#f7ca4f] px-2 py-0.5 rounded-full shrink-0">豚五花</span>
           </div>
-          <div id="meatTray" class="grid grid-cols-5 md:grid-cols-2 md:grid-rows-5 gap-1 md:gap-1.5 flex-1 min-h-0"></div>
+          <div id="meatTray" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-2 md:grid-rows-5 gap-1 md:gap-1.5 flex-1 min-h-0"></div>
         </aside>
 
         <!-- Center: Table A -->
@@ -628,9 +692,9 @@
                   <span id="custBadge0" class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded-full"></span>
                   <span id="moodDot0" class="w-2 h-2 rounded-full bg-emerald-400 mood-dot"></span>
                 </div>
-                <p id="custMood0" class="text-[10px] text-[#e8d9c4] truncate mt-1">準備點餐</p>
+                <p id="custMood0" class="table-quote text-[10px] text-[#e8d9c4] truncate mt-0.5">準備點餐</p>
                 <div class="flex items-center gap-1.5 mt-1">
-                  <span class="text-[9px] text-[#c2b4a6]">耐心</span>
+                  <span class="text-[9px] text-[#c2b4a6] whitespace-nowrap shrink-0">耐心</span>
                   <div class="w-28 sm:w-36 progress-track h-2 rounded-full overflow-hidden">
                     <div id="patienceBar0" class="h-full rounded-full transition-all duration-100 bg-emerald-400" style="width:100%;"></div>
                   </div>
@@ -646,7 +710,7 @@
             </div>
           </div>
 
-          <div id="orderList0" class="flex flex-wrap items-center gap-1 bg-black/35 px-1.5 py-1 rounded-lg border border-[#e2ba6c]/20 min-h-[26px] shrink-0"></div>
+          <div id="orderList0" class="order-strip flex flex-wrap items-center gap-1 bg-black/35 px-1.5 py-1 rounded-lg border border-[#e2ba6c]/20 min-h-[26px] shrink-0"></div>
 
           <div class="grill-rim rounded-2xl p-1.5 flex-1 min-h-0 flex flex-col">
             <div class="grill-embers"></div>
@@ -656,7 +720,7 @@
               <div>換烤網中…</div>
             </div>
             <div id="grillSlots0" class="grid grid-cols-2 grid-rows-2 gap-1.5 relative z-10 flex-1 min-h-0"></div>
-            <div class="relative z-10 mt-1 flex items-center justify-between text-[9px] px-1 shrink-0">
+            <div class="grill-footer relative z-10 mt-1 flex items-center justify-between text-[9px] px-1 shrink-0">
               <span id="meshStatus0" class="font-semibold text-[#f1e6d8]">烤網：乾淨</span>
               <span class="text-[#e0d2c0]/75">髒≥70% 焦速2.1x</span>
             </div>
@@ -674,9 +738,9 @@
                   <span id="custBadge1" class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded-full"></span>
                   <span id="moodDot1" class="w-2 h-2 rounded-full bg-emerald-400 mood-dot"></span>
                 </div>
-                <p id="custMood1" class="text-[10px] text-[#e8d9c4] truncate mt-1">準備點餐</p>
+                <p id="custMood1" class="table-quote text-[10px] text-[#e8d9c4] truncate mt-0.5">準備點餐</p>
                 <div class="flex items-center gap-1.5 mt-1">
-                  <span class="text-[9px] text-[#c2b4a6]">耐心</span>
+                  <span class="text-[9px] text-[#c2b4a6] whitespace-nowrap shrink-0">耐心</span>
                   <div class="w-28 sm:w-36 progress-track h-2 rounded-full overflow-hidden">
                     <div id="patienceBar1" class="h-full rounded-full transition-all duration-100 bg-emerald-400" style="width:100%;"></div>
                   </div>
@@ -692,7 +756,7 @@
             </div>
           </div>
 
-          <div id="orderList1" class="flex flex-wrap items-center gap-1 bg-black/35 px-1.5 py-1 rounded-lg border border-[#e2ba6c]/20 min-h-[26px] shrink-0"></div>
+          <div id="orderList1" class="order-strip flex flex-wrap items-center gap-1 bg-black/35 px-1.5 py-1 rounded-lg border border-[#e2ba6c]/20 min-h-[26px] shrink-0"></div>
 
           <div class="grill-rim rounded-2xl p-1.5 flex-1 min-h-0 flex flex-col">
             <div class="grill-embers"></div>
@@ -702,7 +766,7 @@
               <div>換烤網中…</div>
             </div>
             <div id="grillSlots1" class="grid grid-cols-2 grid-rows-2 gap-1.5 relative z-10 flex-1 min-h-0"></div>
-            <div class="relative z-10 mt-1 flex items-center justify-between text-[9px] px-1 shrink-0">
+            <div class="grill-footer relative z-10 mt-1 flex items-center justify-between text-[9px] px-1 shrink-0">
               <span id="meshStatus1" class="font-semibold text-[#f1e6d8]">烤網：乾淨</span>
               <span class="text-[#e0d2c0]/75">髒≥70% 焦速2.1x</span>
             </div>
@@ -711,13 +775,13 @@
       </main>
 
       <!-- Bottom Live Floor Events Bar -->
-      <footer class="glass-surface rounded-xl px-1.5 md:px-2.5 py-1 md:py-1.5 h-[48px] md:h-[56px] shrink-0 grid grid-cols-12 gap-1 md:gap-2 items-center">
+      <footer class="footer-bar glass-surface rounded-xl px-1.5 md:px-2.5 py-1 md:py-1.5 h-[46px] md:h-[56px] shrink-0 grid grid-cols-12 gap-1 md:gap-2 items-center">
         <button id="trashBtn" type="button" class="col-span-4 h-full rounded-xl border border-[#e2ba6c]/30 bg-black/35 px-2.5 flex items-center justify-between gap-2 transition-all">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-xl leading-none">🗑️</span>
             <div class="text-left leading-tight min-w-0">
-              <div id="trashTitle" class="text-[11px] font-bold text-[#f1e6d8] truncate">垃圾桶：正常</div>
-              <div id="trashSub" class="text-[9px] text-[#c2b4a6] truncate">爆滿時連點 3 下倒掉！</div>
+              <div id="trashTitle" class="text-[10px] md:text-[11px] font-bold text-[#f1e6d8] whitespace-nowrap truncate">垃圾桶</div>
+              <div id="trashSub" class="event-sub text-[9px] text-[#c2b4a6] truncate">爆滿時連點 3 下倒掉！</div>
             </div>
           </div>
           <div class="flex flex-col items-end shrink-0">
@@ -731,13 +795,13 @@
         <div id="managerBox" class="col-span-3 h-full rounded-xl border border-[#e2ba6c]/30 bg-black/35 px-2 flex items-center gap-1.5 overflow-hidden">
           <span class="text-xl leading-none shrink-0">🧑‍💼</span>
           <div class="leading-tight min-w-0">
-            <div id="managerTitle" class="text-[10px] font-bold text-[#f1e6d8] truncate">店長：巡場待命</div>
-            <div id="managerSub" class="text-[9px] text-[#c2b4a6] truncate">突襲時 5 秒禁烤焦</div>
+            <div id="managerTitle" class="text-[10px] font-bold text-[#f1e6d8] whitespace-nowrap truncate">店長待命</div>
+            <div id="managerSub" class="event-sub text-[9px] text-[#c2b4a6] truncate">突襲時 5 秒禁烤焦</div>
           </div>
         </div>
 
         <div id="aisleLane" class="col-span-5 h-full rounded-xl border border-[#e2ba6c]/30 bg-black/45 relative overflow-hidden flex items-center px-2.5">
-          <span id="aisleHint" class="text-[9px] text-[#c2b4a6]/80">店內走道：注意小朋友奔跑經過，點擊提醒小心燙 +45！</span>
+          <span id="aisleHint" class="text-[9px] text-[#c2b4a6]/80 truncate"><span class="aisle-hint-full">店內走道：注意小朋友奔跑經過，點擊提醒小心燙 +45！</span><span class="aisle-hint-short">走道：小孩跑過點+45</span></span>
           <button id="kidBtn" type="button" class="aisle-runner hidden items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400 border border-yellow-100 text-[#14110f] font-extrabold text-[10px] shadow-lg cursor-pointer">
             <span class="text-base leading-none">🧒</span>
             <span>點我提醒小心燙!</span>
@@ -752,7 +816,7 @@
 
   <!-- Optional Rules & Gift Drawer Modal (Keeps Opening Screen Super Clean!) -->
   <div id="rulesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass-surface max-w-md w-full rounded-3xl p-5 sm:p-6">
+    <div class="glass-surface max-w-md w-full max-h-[90dvh] overflow-y-auto rounded-3xl p-4 sm:p-6">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-lg font-extrabold text-[#f7ca4f]">遊戲規則＆當週好禮</h2>
         <button id="btnCloseRules" type="button" class="w-8 h-8 rounded-full bg-white/10 text-[#fff7eb] font-bold hover:bg-white/20">✕</button>
@@ -770,7 +834,7 @@
         <div class="flex justify-between"><span class="text-[#f7ca4f] font-bold">2,200 分↑ / 當週第一</span><span class="font-extrabold text-[#f7ca4f]">傳說｜日本 F1 和牛招待券</span></div>
       </div>
       <button id="btnRulesStart" type="button" class="cta-btn w-full mt-4 py-2.5 rounded-full text-sm font-extrabold text-[#fffaf0]">
-        馬上開始挑戰
+        知道了，開始計時！（75秒）
       </button>
     </div>
   </div>
@@ -1198,20 +1262,20 @@
           btn.disabled = locked;
           btn.className = `meat-card rounded-xl px-2 py-1 text-left flex flex-col justify-center gap-0.5 min-h-0 ${selected ? 'selected' : needed ? 'needed' : ''}`;
           btn.innerHTML = `
-            <div class="flex items-center justify-between gap-1">
+            <div class="flex items-center justify-between gap-1 min-w-0">
               <div class="flex items-center gap-1 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25" style="background:${m.rawColor}"></span>
-                <span class="text-[11px] font-extrabold text-[#fff7eb] truncate">${m.short}</span>
+                <span class="w-2 h-2 rounded-full shrink-0 border border-white/25" style="background:${m.rawColor}"></span>
+                <span class="meat-name text-[11px] font-extrabold text-[#fff7eb] whitespace-nowrap">${m.short}</span>
               </div>
-              <span class="text-[9px] font-bold shrink-0 ${m.wagyu ? 'text-[#f7ca4f]' : 'text-[#c2b4a6]'}">${locked ? 'Lv.' + m.unlockLevel : '+' + m.points}</span>
+              <span class="meat-meta-right text-[9px] font-bold shrink-0 ${m.wagyu ? 'text-[#f7ca4f]' : 'text-[#c2b4a6]'}">${locked ? 'Lv.' + m.unlockLevel : '+' + m.points}</span>
             </div>
-            <div class="flex items-center justify-between gap-1">
+            <div class="meat-card-row2 flex items-center justify-between gap-1 shrink-0">
               <div class="flex items-center gap-0.5">
                 ${aCount > 0 ? `<span class="text-[8px] font-extrabold px-1 rounded bg-orange-600 text-white leading-tight">A${aCount}</span>` : ''}
                 ${bCount > 0 ? `<span class="text-[8px] font-extrabold px-1 rounded bg-sky-600 text-white leading-tight">B${bCount}</span>` : ''}
-                ${!needed ? `<span class="text-[8px] text-[#c2b4a6]/75">${locked ? '升級解鎖' : m.tag}</span>` : ''}
+                ${!needed ? `<span class="meat-meta-right text-[8px] text-[#c2b4a6]/75 whitespace-nowrap">${locked ? '鎖定' : m.tag}</span>` : ''}
               </div>
-              <span class="text-[8px] text-[#e0d2c0]/70 tabular-nums">${m.perfectWindow.toFixed(1)}s</span>
+              <span class="meat-meta-right text-[8px] text-[#e0d2c0]/70 tabular-nums">${m.perfectWindow.toFixed(1)}s</span>
             </div>`;
           btn.addEventListener('click', () => {
             if (locked) return;
@@ -1910,15 +1974,40 @@
       document.getElementById('drinkBtn1').addEventListener('click', () => handleDrinkClick(1));
       DOM.trashBtn.addEventListener('click', handleTrashClick);
       DOM.kidBtn.addEventListener('click', handleKidClick);
-      DOM.btnStart.addEventListener('click', startGame);
+      DOM.btnStart.addEventListener('click', () => {
+        sfx.unlock();
+        DOM.introScreen.classList.add('hidden-fade');
+        DOM.rulesModal.classList.remove('hidden');
+      });
       DOM.btnRulesStart.addEventListener('click', startGame);
       DOM.btnPlayAgain.addEventListener('click', startGame);
       DOM.btnRestartPause.addEventListener('click', startGame);
       DOM.btnHome.addEventListener('click', goHome);
       DOM.btnBackHomeEnd.addEventListener('click', goHome);
       DOM.btnOpenRules.addEventListener('click', () => DOM.rulesModal.classList.remove('hidden'));
-      DOM.btnCloseRules.addEventListener('click', () => DOM.rulesModal.classList.add('hidden'));
+      DOM.btnCloseRules.addEventListener('click', () => {
+        DOM.rulesModal.classList.add('hidden');
+        if (state.phase === 'start') DOM.introScreen.classList.remove('hidden-fade');
+      });
       DOM.btnPause.addEventListener('click', togglePause);
+      const bFm = document.getElementById('btnFullscreenM');
+      if (bFm) bFm.addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+          else if (document.exitFullscreen) document.exitFullscreen();
+        } catch (_) {}
+      });
+      const bMm = document.getElementById('btnMuteM');
+      if (bMm) bMm.addEventListener('click', () => {
+        sfx.unlock();
+        const muted = sfx.toggleMute();
+        DOM.btnMute.textContent = muted ? '🔇' : '🔊';
+        bMm.textContent = muted ? '🔇' : '🔊';
+      });
+      const bPm = document.getElementById('btnPauseM');
+      if (bPm) bPm.addEventListener('click', togglePause);
+      const bHm = document.getElementById('btnHomeM');
+      if (bHm) bHm.addEventListener('click', goHome);
       DOM.btnResume.addEventListener('click', togglePause);
       const btnFs = document.getElementById('btnFullscreen');
       if (btnFs) {
